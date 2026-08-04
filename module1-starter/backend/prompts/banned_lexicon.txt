@@ -1,0 +1,29 @@
+# Starter banned lexicon for post-generation validation.
+# Case-insensitive substring match against generated report text.
+# Extend during eval runs; review matches before hard-failing common words.
+diagnos
+disorder
+syndrome
+clinical
+patholog
+symptom
+mental illness
+depressi
+anxiety disorder
+adhd
+autis
+bipolar
+ocd
+ptsd
+schizo
+dyslex
+psychiatr
+psychothera
+therapist
+medication
+treatment plan
+prognosis
+impairment
+deficit
+dysfunction
+neurodivergen

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "module1/report/v1",
+  "title": "ReflectionReport",
+  "type": "object",
+  "required": ["schema_version", "language", "summary", "sections", "insights"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "language": { "type": "string", "minLength": 2, "maxLength": 8 },
+    "withheld_sections": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "summary": { "type": "string", "minLength": 120, "maxLength": 1200 },
+    "sections": {
+      "type": "object",
+      "required": [
+        "observed_patterns", "strengths", "growth_opportunities",
+        "interests", "career_directions", "learning_recommendations",
+        "reflection_questions", "roadmap"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observed_patterns": { "$ref": "#/$defs/insight_ref_list" },
+        "strengths": { "$ref": "#/$defs/insight_ref_list" },
+        "growth_opportunities": { "$ref": "#/$defs/insight_ref_list" },
+        "interests": { "$ref": "#/$defs/insight_ref_list" },
+        "career_directions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["title", "why_this_fits", "first_step"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "maxLength": 80 },
+              "why_this_fits": { "$ref": "#/$defs/insight" },
+              "first_step": { "type": "string", "maxLength": 240 }
+            }
+          }
+        },
+        "learning_recommendations": { "$ref": "#/$defs/insight_ref_list" },
+        "reflection_questions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": { "type": "string", "maxLength": 200 }
+        },
+        "roadmap": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["horizon", "suggestion"],
+            "additionalProperties": false,
+            "properties": {
+              "horizon": { "enum": ["now", "next_3_months", "this_year"] },
+              "suggestion": { "type": "string", "maxLength": 240 }
+            }
+          }
+        }
+      }
+    },
+    "insights": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 24,
+      "items": { "$ref": "#/$defs/insight" }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["artifact_id", "quote"],
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": { "type": "string", "format": "uuid" },
+        "quote": { "type": "string", "minLength": 3, "maxLength": 300 }
+      }
+    },
+    "insight": {
+      "type": "object",
+      "required": ["id", "category", "claim", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "category": {
+          "enum": [
+            "theme", "strength", "growth_area", "interest",
+            "career_direction", "learning_recommendation", "reflection_prompt"
+          ]
+        },
+        "claim": { "type": "string", "minLength": 20, "maxLength": 400 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/evidence" }
+        }
+      }
+    },
+    "insight_ref_list": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "type": "string" },
+      "description": "Ordered list of insight ids rendered in this section"
+    }
+  }
+}

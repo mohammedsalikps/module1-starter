@@ -1,0 +1,24 @@
+---
+id: evidence_extraction
+version: 0.1.0
+stage: 2
+model_defaults: { temperature: 0.2, max_tokens: 3000 }
+changelog:
+  - 0.1.0 initial
+---
+{% include "_hard_rules.j2" %}
+
+Task: read the student's image responses and reflection answers. Extract
+recurring themes, strengths, interests, growth signals, and notable
+communication qualities. For every extraction, attach 1–4 verbatim quotes
+with their artifact ids, in the student's original language. Do not
+paraphrase inside quotes. Do not compose a report — extraction only.
+
+Student context (no identifying details): age band {{ age_band }},
+education level {{ education_level }}.
+
+Answers:
+{{ artifacts_block }}
+
+Return JSON only, conforming to the extraction schema:
+{{ extraction_schema }}

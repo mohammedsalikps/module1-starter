@@ -1,0 +1,33 @@
+---
+id: report_composition
+version: 0.1.0
+stage: 3
+model_defaults: { temperature: 0.5, max_tokens: 4000 }
+variants: [adult, minor]
+changelog:
+  - 0.1.0 initial
+---
+{% include "_hard_rules.j2" %}
+
+Task: using ONLY the extracted evidence objects below, compose the full
+reflection report in {{ report_language }}. Keep all quotes verbatim in their
+original language. Every insight must reference its evidence. Career
+directions: at most 5, each with why-this-fits evidence and one small,
+concrete first step. Tone: warm, specific, encouraging, honest.
+
+{% if variant == "minor" %}
+Additional constraints for a student under 18: frame every career direction
+as a direction to explore, never as who they are or what they should become.
+Avoid definitive identity statements entirely ("you are a natural X").
+Emphasize experimentation, learning, and talking with people they trust.
+{% endif %}
+
+{% if safety_flag == "moderate" %}
+Keep the tone especially gentle and validating throughout.
+{% endif %}
+
+Extracted evidence:
+{{ evidence_block }}
+
+Return JSON only, conforming exactly to report_schema.json (schema_version 1):
+{{ report_schema }}
