@@ -12,3 +12,9 @@ htmlcov/
 local.properties
 *.iml
 .idea/
+
+# Packaging and OS artefacts
+*.egg-info/
+__MACOSX/
+.DS_Store
+.vscode/
